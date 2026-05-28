@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>💗 Дима, я люблю тебя! 💗</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: linear-gradient(135deg, #ffe6f0 0%, #ffb6d9 50%, #ff8ec4 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; font-family: 'Courier New', monospace; padding: 20px; position: relative; overflow-x: hidden; }
+        .floating-heart { position: fixed; font-size: 20px; pointer-events: none; animation: float 8s ease-in-out infinite; z-index: 0; opacity: 0.5; }
+        @keyframes float { 0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; } 10% { opacity: 0.5; } 90% { opacity: 0.5; } 100% { transform: translateY(-100vh) translateX(50px) rotate(360deg); opacity: 0; } }
+        .container { max-width: 500px; width: 100%; background: rgba(255, 245, 250, 0.95); border-radius: 40px; padding: 25px; box-shadow: 0 10px 40px rgba(255, 105, 180, 0.4); border: 1px solid rgba(255, 255, 255, 0.8); backdrop-filter: blur(5px); position: relative; z-index: 1; }
+        h1 { text-align: center; background: linear-gradient(45deg, #ff69b4, #ff1493, #ff85c1); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 2rem; margin-bottom: 20px; }
+        .love-message { text-align: center; background: linear-gradient(135deg, #ff69b4, #ff1493); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 1.2rem; padding: 15px; background-color: rgba(255, 105, 180, 0.15); border-radius: 25px; margin-bottom: 20px; animation: pulse 1.5s ease-in-out infinite; font-weight: bold; }
+        @keyframes pulse { 0%, 100% { opacity: 0.9; transform: scale(1); } 50% { opacity: 1; transform: scale(1.02); } }
+        #heart-output { background: rgba(255, 240, 245, 0.9); padding: 20px; border-radius: 25px; margin: 20px 0; text-align: center; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.3; color: #ff69b4; text-shadow: 0 0 8px rgba(255, 105, 180, 0.5); white-space: pre; border: 2px solid #ffb6d9; font-weight: bold; display: none; overflow-x: auto; }
+        .keypad { margin: 20px 0; }
+        .row { display: flex; gap: 12px; margin-bottom: 12px; }
+        .row button { flex: 1; padding: 15px; font-size: 1.5rem; font-weight: bold; background: linear-gradient(145deg, #ffffff, #ffe0f0); border: 1px solid #ffb6d9; color: #ff69b4; border-radius: 20px; cursor: pointer; transition: all 0.3s ease; font-family: monospace; box-shadow: 0 3px 8px rgba(255, 105, 180, 0.2); }
+        .row button:hover { background: linear-gradient(145deg, #ff69b4, #ff1493); color: white; transform: scale(1.05); }
+        .row button:active { transform: scale(0.95); }
+        .borrar { background: linear-gradient(145deg, #ffe0f0, #ffc0e0) !important; color: #ff69b4 !important; }
+        .enviar { background: linear-gradient(145deg, #ff69b4, #ff1493) !important; color: white !important; font-size: 1.8rem !important; animation: heartbeat 1s ease-in-out infinite; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+        @keyframes heartGlow { 0% { text-shadow: 0 0 0px #ff69b4; transform: scale(0.95); opacity: 0; } 100% { text-shadow: 0 0 25px #ff69b4; transform: scale(1); opacity: 1; } }
+        @media (max-width: 500px) { .container { padding: 20px; } .row button { padding: 12px; font-size: 1.2rem; } #heart-output { font-size: 8px; padding: 15px; line-height: 1.2; } .love-message { font-size: 1rem; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💖 My Love 💖</h1>
+        <div class="love-message">
+            💝 Дима, ты — моё счастье 💝<br>
+            ❤️ Я люблю тебя каждую секунду ❤️
+        </div>
+        <div id="heart-output" style="display: none;"></div>
+        <div class="keypad">
+            <div class="row"><button>1</button><button>2</button><button>3</button></div>
+            <div class="row"><button>4</button><button>5</button><button>6</button></div>
+            <div class="row"><button>7</button><button>8</button><button>9</button></div>
+            <div class="row"><button class="borrar">Borrar</button><button>0</button><button class="enviar">❤️</button></div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let currentInput = "";
+            const display = document.createElement('div');
+            const keypad = document.querySelector('.keypad');
+            display.style.cssText = 'background: rgba(255,240,245,0.9); color: #ff69b4; font-size: 1.5rem; padding: 15px; text-align: center; border-radius: 25px; margin-bottom: 15px; border: 1px solid #ffb6d9; font-family: monospace; min-height: 60px;';
+            display.textContent = "💖 Введи секретный код, Дима 💖";
+            keypad.insertBefore(display, keypad.firstChild);
+            
+            function showHeart() {
+                const output = document.getElementById('heart-output');
+                const loveText = "I LOVE YOU ";
+                let textPointer = 0;
+                function nextChar() { return loveText[textPointer++ % loveText.length]; }
+                const heartShape = [
+                    "    11111   11111    ", "  11111111111111111  ", " 1111111111111111111 ",
+                    "111111111111111111111", "111111111111111111111", "111111111111111111111",
+                    " 1111111111111111111 ", "  11111111111111111  ", "   111111111111111   ",
+                    "    1111111111111    ", "     11111111111     ", "      111111111      ",
+                    "       1111111       ", "        11111        ", "         111         ", "          1          "
+                ];
+                let result = "";
+                for (let line of heartShape) {
+                    for (let char of line) {
+                        result += char === "1" ? nextChar() : " ";
+                    }
+                    result += "\n";
+                }
+                output.textContent = result;
+                output.style.display = "block";
+                output.style.animation = "heartGlow 0.5s ease-in-out";
+                setTimeout(() => output.style.animation = "", 500);
+            }
+            
+            function hideHeart() {
+                document.getElementById('heart-output').style.display = "none";
+            }
+            
+            document.querySelectorAll('.row button').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const value = btn.textContent;
+                    if (value === 'Borrar') {
+                        currentInput = "";
+                        display.textContent = "💖 Введи секретный код, Дима 💖";
+                        display.style.color = "#ff69b4";
+                        hideHeart();
+                    } else if (value === '❤️') {
+                        if (currentInput === "05072024" || currentInput === "143" || currentInput === "831" || currentInput === "520") {
+                            showHeart();
+                            display.innerHTML = "✨ Дима, я люблю тебя! 🥰 Ты моё счастье! 🥰 ✨";
+                            display.style.color = "#ff1493";
+                            setTimeout(() => alert("💝 ДИМА! 💝\n\nЯ люблю тебя больше всего на свете! ❤️"), 300);
+                        } else {
+                            display.innerHTML = "❌ Неверный код... Попробуй ещё раз ❌";
+                            display.style.color = "#ff88b8";
+                            hideHeart();
+                            setTimeout(() => {
+                                display.textContent = "💖 Введи секретный код, Дима 💖";
+                                display.style.color = "#ff69b4";
+                            }, 1500);
+                        }
+                        currentInput = "";
+                    } else {
+                        if (currentInput.length < 10) {
+                            currentInput += value;
+                            display.textContent = currentInput;
+                            display.style.color = "#ff88b8";
+                            hideHeart();
+                        }
+                    }
+                });
+            });
+        });
+        
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            const hearts = ['❤️', '💗', '💖', '💕', '💓', '💝', '🌸', '🌹', '💘', '💞'];
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 25 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 6 + 5) + 's';
+            heart.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+        setInterval(createFloatingHeart, 500);
+    </script>
+</body>
+</html>
